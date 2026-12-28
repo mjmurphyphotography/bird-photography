@@ -316,6 +316,26 @@
             text-align: center;
         }
 
+        /* Per-image description shown below the photo */
+        .lightbox-description {
+            display: none;
+            color: white;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-top: 1rem;
+            padding: 0 1rem;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .lightbox.has-description .lightbox-description {
+            display: block;
+        }
+
+        .lightbox.has-description .lightbox-image {
+            max-height: calc(90vh - 230px);
+        }
+
         /* Footer */
         footer {
             background-color: #2c3e50;
@@ -548,6 +568,7 @@
             <span class="lightbox-caption" id="lightbox-caption">Perspective Examples</span>
             <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#10094;</span>
             <img id="lightbox-image" class="lightbox-image" src="" alt="Example image">
+            <div class="lightbox-description" id="lightbox-description"></div>
             <span class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#10095;</span>
             <div class="lightbox-counter" id="lightbox-counter"></div>
         </div>
@@ -559,79 +580,110 @@
             perspective: {
                 title: 'Perspective Examples',
                 images: [
-                    'images/photography-principles/perspective-examples/_13A0127-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/perspective-examples/_13A2750-Enhanced-NR.jpg',
-                    'images/photography-principles/perspective-examples/_13A3437-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/perspective-examples/_13A3913-Enhanced-NR.jpg',
-                    'images/photography-principles/perspective-examples/_13A5200.jpg',
-                    'images/photography-principles/perspective-examples/_13A8395-Edit.jpg'
+                    { src: 'images/photography-principles/perspective-examples/_13A0127-Enhanced-NR-Edit.jpg', caption: "A Great Crested Flycatcher at eye level among budding spring branches." },
+                    { src: 'images/photography-principles/perspective-examples/_13A2750-Enhanced-NR.jpg', caption: "A Cerulean Warbler, so often seen from below, photographed at its own level." },
+                    { src: 'images/photography-principles/perspective-examples/_13A3437-Enhanced-NR-Edit.jpg', caption: "A Northern Cardinal in clean side profile above fresh green leaves." },
+                    { src: 'images/photography-principles/perspective-examples/_13A3913-Enhanced-NR.jpg', caption: "From just above the waterline, a drop of water hangs from a Canada Goose's bill." },
+                    { src: 'images/photography-principles/perspective-examples/_13A5200.jpg', caption: "A low angle on the sand brings us into the world of a Sanderling." },
+                    { src: 'images/photography-principles/perspective-examples/_13A8395-Edit.jpg', caption: "A White-throated Sparrow in profile, level with its perch in the evergreens." },
+                    { src: 'images/photography-principles/perspective-examples/_13A5814.jpg', caption: "Down at beach level, a Purple Sandpiper walks straight toward the camera." },
+                    { src: 'images/photography-principles/perspective-examples/613A9088-Edit.jpg', caption: "Eye to eye with a young Eastern Towhee on a lichen-covered branch." },
+                    { src: 'images/photography-principles/perspective-examples/613A9471.jpg', caption: "An Ash-throated Flycatcher turns its head to the side, revealing its profile from a juniper perch." },
+                    { src: 'images/photography-principles/perspective-examples/613A9569.jpg', caption: "A curious mink peeks out from behind a rock and looks directly into the lens." }
                 ]
             },
             background: {
                 title: 'Background Examples',
                 images: [
-                    'images/photography-principles/background-examples/_13A0002-Enhanced-NR-Edit-Edit.jpg',
-                    'images/photography-principles/background-examples/_13A1601.jpg',
-                    'images/photography-principles/background-examples/_13A2221-Edit.jpg',
-                    'images/photography-principles/background-examples/_13A3041.jpg',
-                    'images/photography-principles/background-examples/_13A3340-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/background-examples/_13A6050-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/background-examples/_13A7162-Edit.jpg',
-                    'images/photography-principles/background-examples/_13A9340.jpg'
+                    { src: 'images/photography-principles/background-examples/_13A0002-Enhanced-NR-Edit-Edit.jpg', caption: "Soft green reeds fall away behind a female Red-winged Blackbird with a bill full of insects." },
+                    { src: 'images/photography-principles/background-examples/_13A1601.jpg', caption: "Autumn color melts into a warm blur behind a Downy Woodpecker." },
+                    { src: 'images/photography-principles/background-examples/_13A2221-Edit.jpg', caption: "An Ovenbird looks up against a pale, softly lit woodland." },
+                    { src: 'images/photography-principles/background-examples/_13A3041.jpg', caption: "Hints of fall color drift behind an Eastern Phoebe on a lichen-covered branch." },
+                    { src: 'images/photography-principles/background-examples/_13A3340-Enhanced-NR-Edit.jpg', caption: "Muted greens make the red of a Scarlet Tanager glow." },
+                    { src: 'images/photography-principles/background-examples/_13A6050-Enhanced-NR-Edit.jpg', caption: "A Prothonotary Warbler shines against quiet greens and grays." },
+                    { src: 'images/photography-principles/background-examples/_13A7162-Edit.jpg', caption: "Blurred green leaves set off the crisp stripes of a Black-and-white Warbler." },
+                    { src: 'images/photography-principles/background-examples/_13A9340.jpg', caption: "Soft pine needles surround a Black-capped Chickadee without competing for attention." },
+                    { src: 'images/photography-principles/background-examples/_13A3352.jpg', caption: "A young Great Black-backed Gull stands on the rocks against bands of soft pink and blue sky." },
+                    { src: 'images/photography-principles/background-examples/_13A3711.jpg', caption: "A pair of Eastern Bluebirds at their nest box, set against muted winter grasses." },
+                    { src: 'images/photography-principles/background-examples/_13A4335-Edit.jpg', caption: "A pale, misty backdrop lets the blue and orange of an Eastern Bluebird stand out." },
+                    { src: 'images/photography-principles/background-examples/613A0323.jpg', caption: "A Lesser Yellowlegs walks a strip of pebbles between smooth layers of green and still water." },
+                    { src: 'images/photography-principles/background-examples/613A1394-Edit.jpg', caption: "A Scaled Quail perches on a rusted fence post, with the brush behind it softened to a blur." }
                 ]
             },
             environmental: {
                 title: 'Environmental Examples',
                 images: [
-                    'images/photography-principles/environmental-examples/_13A2277-Edit-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A4276-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A4717-Edit-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A6105-Edit-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A6949.jpg',
-                    'images/photography-principles/environmental-examples/_13A8290-Edit-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A9186-Edit.jpg',
-                    'images/photography-principles/environmental-examples/_13A9698-Edit.jpg'
+                    { src: 'images/photography-principles/environmental-examples/_13A2277-Edit-Edit.jpg', caption: "Two American Oystercatchers stand at the top of a wide, open beach." },
+                    { src: 'images/photography-principles/environmental-examples/_13A4276-Edit.jpg', caption: "A Swamp Sparrow clings to a cattail, nearly lost in its marsh home." },
+                    { src: 'images/photography-principles/environmental-examples/_13A4717-Edit-Edit.jpg', caption: "Two Green Jays tangle in midair, small against a wash of pale light." },
+                    { src: 'images/photography-principles/environmental-examples/_13A6105-Edit-Edit.jpg', caption: "A Ruddy Turnstone stands among the seaweed and moss-green rocks at the edge of the sea." },
+                    { src: 'images/photography-principles/environmental-examples/_13A6949.jpg', caption: "An Eastern Meadowlark perches along a line of weathered fence posts." },
+                    { src: 'images/photography-principles/environmental-examples/_13A8290-Edit-Edit.jpg', caption: "Horned Larks blend into the snow and stubble of a winter field." },
+                    { src: 'images/photography-principles/environmental-examples/_13A9186-Edit.jpg', caption: "A Northern Harrier glides low over a snow-covered field." },
+                    { src: 'images/photography-principles/environmental-examples/_13A9698-Edit.jpg', caption: "A Red-winged Blackbird keeps watch from a cattail at the water's edge." },
+                    { src: 'images/photography-principles/environmental-examples/_13A8101.jpg', caption: "A Snow Bunting pauses beside the dune grass on a sandy winter beach." },
+                    { src: 'images/photography-principles/environmental-examples/_13A8733.jpg', caption: "A Brown Pelican wades the shallows, sharing the shoreline with a gull and a passing shorebird." },
+                    { src: 'images/photography-principles/environmental-examples/_13A9475.jpg', caption: "A tiny House Wren stands on the roof of a nest box, surrounded by summer green." },
+                    { src: 'images/photography-principles/environmental-examples/613A1881.jpg', caption: "An Eastern Phoebe surveys a wildflower meadow from the top of a dried flower stalk." },
+                    { src: 'images/photography-principles/environmental-examples/613A7150-Edit.jpg', caption: "A Swamp Sparrow rests on old barbed wire beside a weathered post and tall grasses." }
                 ]
             },
             captureAction: {
                 title: 'Capture Action Examples',
                 images: [
-                    'images/photography-principles/capture-action-examples/_13A0437-Edit.jpg',
-                    'images/photography-principles/capture-action-examples/_13A4677-Edit-2.jpg',
-                    'images/photography-principles/capture-action-examples/_13A5853.jpg',
-                    'images/photography-principles/capture-action-examples/_13A8116-Enhanced-NR.jpg',
-                    'images/photography-principles/capture-action-examples/_13A9417.jpg',
-                    'images/photography-principles/capture-action-examples/_13A9731.jpg',
-                    'images/photography-principles/capture-action-examples/_13A9740.jpg',
-                    'images/photography-principles/capture-action-examples/_13A9909-Edit.jpg'
+                    { src: 'images/photography-principles/capture-action-examples/_13A0437-Edit.jpg', caption: "An American Tree Sparrow swoops in from above as a White-throated Sparrow calls back from the ground." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A4677-Edit-2.jpg', caption: "A Song Sparrow lifts off among the cattails, wings and tail spread." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A5853.jpg', caption: "A Great Blue Heron comes up with a large fish." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A8116-Enhanced-NR.jpg', caption: "A Canada Goose touches down in a spray of water." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A9417.jpg', caption: "A pair of Killdeer mating on the open ground." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A9731.jpg', caption: "A Green Heron and a turtle meet on a mossy log." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A9740.jpg', caption: "A young Purple Martin begs with its bill wide open as two others perch close by." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A9909-Edit.jpg', caption: "A Cedar Waxwing tugs at a ripe red fruit." },
+                    { src: 'images/photography-principles/capture-action-examples/_13A3921.jpg', caption: "Two Great Blue Herons face off, wings spread, as one holds tight to a siren." },
+                    { src: 'images/photography-principles/capture-action-examples/613A3282.jpg', caption: "An Eastern Kingbird skims the surface, its reflection rising to meet it." },
+                    { src: 'images/photography-principles/capture-action-examples/613A4060.jpg', caption: "An American Robin leans in to pluck a berry from a loaded branch." },
+                    { src: 'images/photography-principles/capture-action-examples/613A6347-Edit.jpg', caption: "A young Northern Flicker leans out of the nest cavity, calling to the adult below." },
+                    { src: 'images/photography-principles/capture-action-examples/613A7188-Edit.jpg', caption: "Four Sanderlings probe the wet sand together at the water's edge." },
+                    { src: 'images/photography-principles/capture-action-examples/613A8197.jpg', caption: "A Great Blue Heron spreads its wings as it splashes along the shoreline." }
                 ]
             },
             light: {
                 title: 'Light Examples',
                 images: [
-                    'images/photography-principles/light-examples/_13A3931-Enhanced-NR-Edit-Edit.jpg',
-                    'images/photography-principles/light-examples/_13A5023-Edit.jpg',
-                    'images/photography-principles/light-examples/_13A5437.jpg',
-                    'images/photography-principles/light-examples/_13A5676.jpg',
-                    'images/photography-principles/light-examples/_13A6151.jpg',
-                    'images/photography-principles/light-examples/_13A6253-Edit-Edit-2-Edit.jpg',
-                    'images/photography-principles/light-examples/_13A6664-Edit.jpg',
-                    'images/photography-principles/light-examples/_13A7492-Edit.jpg',
-                    'images/photography-principles/light-examples/_N4A5359.jpg'
+                    { src: 'images/photography-principles/light-examples/_13A3931-Enhanced-NR-Edit-Edit.jpg', caption: "Low, warm light catches one side of a Fox Sparrow and leaves the rest in shadow." },
+                    { src: 'images/photography-principles/light-examples/_13A5023-Edit.jpg', caption: "A flock of Canada Geese crosses a pink and gold sky." },
+                    { src: 'images/photography-principles/light-examples/_13A5437.jpg', caption: "Side light brings out the texture and blue feathers of an Eastern Bluebird." },
+                    { src: 'images/photography-principles/light-examples/_13A5676.jpg', caption: "Soft, warm light settles over an American White Pelican and the marsh grass behind it." },
+                    { src: 'images/photography-principles/light-examples/_13A6151.jpg', caption: "Pale gold reflections ripple around a Common Merganser." },
+                    { src: 'images/photography-principles/light-examples/_13A6253-Edit-Edit-2-Edit.jpg', caption: "A Common Merganser crosses a path of sunlight on dark water." },
+                    { src: 'images/photography-principles/light-examples/_13A6664-Edit.jpg', caption: "A gentle glow in the background frames a Northern House Wren." },
+                    { src: 'images/photography-principles/light-examples/_13A7492-Edit.jpg', caption: "An Eastern Bluebird in silhouette against soft pastel clouds." },
+                    { src: 'images/photography-principles/light-examples/_N4A5359.jpg', caption: "Three geese drift in silhouette across golden, misty water." },
+                    { src: 'images/photography-principles/light-examples/_13A8920-Edit.jpg', caption: "Warm, low light glows behind a Black-bellied Plover crossing the sand." },
+                    { src: 'images/photography-principles/light-examples/_N4A3865.jpg', caption: "Golden backlight outlines the downy feathers of an American Oystercatcher chick." },
+                    { src: 'images/photography-principles/light-examples/613A1819-Edit.jpg', caption: "Low light shines through the feathers of a preening Snow Goose and sparkles on the water behind it." },
+                    { src: 'images/photography-principles/light-examples/613A1912-Edit.jpg', caption: "A Great Blue Heron crosses golden water in silhouette beneath layered hills." },
+                    { src: 'images/photography-principles/light-examples/613A4463.jpg', caption: "Two Eastern Bluebirds at a nest box, silhouetted against a glowing sun." },
+                    { src: 'images/photography-principles/light-examples/613A5455.jpg', caption: "Soft backlight surrounds a Northern Yellow Warbler in full song." },
+                    { src: 'images/photography-principles/light-examples/613A5532-Edit.jpg', caption: "Bright, diffused light wraps an Eastern Bluebird in soft pastel tones." }
                 ]
             },
             composition: {
                 title: 'Composition Examples',
                 images: [
-                    'images/photography-principles/composition-examples/_13A2099-Edit.jpg',
-                    'images/photography-principles/composition-examples/_13A2113.jpg',
-                    'images/photography-principles/composition-examples/_13A2567-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/composition-examples/_13A2683-Enhanced-NR.jpg',
-                    'images/photography-principles/composition-examples/_13A2940-Enhanced-NR-Edit.jpg',
-                    'images/photography-principles/composition-examples/_13A3258.jpg',
-                    'images/photography-principles/composition-examples/_13A5000-Edit.jpg',
-                    'images/photography-principles/composition-examples/_13A8039-Enhanced-NR.jpg',
-                    'images/photography-principles/composition-examples/_13A9234.jpg'
+                    { src: 'images/photography-principles/composition-examples/_13A2099-Edit.jpg', caption: "The lines of a weathered log lead up to a Spotted Sandpiper, with open space ahead of it." },
+                    { src: 'images/photography-principles/composition-examples/_13A2113.jpg', caption: "An American Goldfinch perches among teasel heads that echo one another across the frame." },
+                    { src: 'images/photography-principles/composition-examples/_13A2567-Enhanced-NR-Edit.jpg', caption: "Out-of-focus leaves form a natural frame around a Cerulean Warbler." },
+                    { src: 'images/photography-principles/composition-examples/_13A2683-Enhanced-NR.jpg', caption: "A Field Sparrow sits at the top of a gracefully arching evergreen bough." },
+                    { src: 'images/photography-principles/composition-examples/_13A2940-Enhanced-NR-Edit.jpg', caption: "The broken limbs of an old tree cradle a young Great Horned Owl." },
+                    { src: 'images/photography-principles/composition-examples/_13A3258.jpg', caption: "A Piping Plover stands low in the frame, with open blue space above." },
+                    { src: 'images/photography-principles/composition-examples/_13A5000-Edit.jpg', caption: "Snow-lined branches lead diagonally to a Blue Jay." },
+                    { src: 'images/photography-principles/composition-examples/_13A8039-Enhanced-NR.jpg', caption: "Layers of dry grass surround a Short-eared Owl and draw the eye to its yellow stare." },
+                    { src: 'images/photography-principles/composition-examples/_13A9234.jpg', caption: "A Red-headed Woodpecker balances a rugged, broken trunk against a clear blue sky." },
+                    { src: 'images/photography-principles/composition-examples/613A1633-Edit.jpg', caption: "A slanting branch and bright maple leaves frame a Cerulean Warbler looking up into open space." },
+                    { src: 'images/photography-principles/composition-examples/613A8294-Edit.jpg', caption: "A Yellow-rumped Warbler looks back over its shoulder above a sweep of evergreen needles." },
+                    { src: 'images/photography-principles/composition-examples/613A9178.jpg', caption: "Two Yellow-billed Magpies cross tails, forming an X at the center of the frame." },
+                    { src: 'images/photography-principles/composition-examples/782A9100.jpg', caption: "A diagonal branch with fresh spring leaves leads the eye to a Pine Warbler." }
                 ]
             }
         };
@@ -682,7 +734,14 @@
         function showImage() {
             const lightboxImage = document.getElementById('lightbox-image');
             const counter = document.getElementById('lightbox-counter');
-            lightboxImage.src = currentCollection[currentIndex];
+            const description = document.getElementById('lightbox-description');
+            // Entries are either a plain path or { src, caption }
+            const item = currentCollection[currentIndex];
+            const caption = item.caption || '';
+            lightboxImage.src = item.src || item;
+            lightboxImage.alt = caption || 'Example image';
+            description.textContent = caption;
+            document.getElementById('lightbox').classList.toggle('has-description', caption !== '');
             counter.textContent = `${currentIndex + 1} / ${currentCollection.length}`;
         }
 
